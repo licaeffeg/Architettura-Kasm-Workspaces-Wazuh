@@ -1,0 +1,20 @@
+## ACCESSI/AUTHN
+
+| ID regola | Descrizione |
+|---|---|
+| `100100` | Login fallito con utente non valido. |
+| `100101` | Possibile attacco brute force: almeno 5 login falliti dallo stesso IP entro 300 secondi. |
+| `100102` | Autenticazione Kasm completata con successo, rilevata tramite richiesta `POST /api/authenticate`. |
+| `100103` | Identificazione dello username associato a un’autenticazione riuscita. |
+| `100104` | Apertura della pagina pubblica di accesso Kasm tramite richiesta `GET /index.html`. |
+
+## API e scansioni
+
+| ID regola | Descrizione |
+|---|---|
+| `100105` | Chiamata automatizzata diretta all’API di autenticazione tramite client come `curl`, `wget`, `python-requests` o strumenti analoghi. |
+| `100106` | Scansione di percorsi comunemente ricercati da bot e scanner, come `.env`, `wp-login.php`, `xmlrpc.php`, `.git` o `phpmyadmin`. |
+| `100107` | Utilizzo di un metodo HTTP anomalo per l’interfaccia Kasm, come `TRACE`, `PUT`, `DELETE`, `CONNECT` o `PROPFIND`. |
+| `100108` | Richiesta malformata o traffico HTTP in chiaro inviato alla porta HTTPS di Kasm. |
+| `100109` | Tentativo esterno di accesso a endpoint amministrativi o sensibili, con risposta `401`, `403` o `404`. |
+| `100110` | Correlazione di scansione multipercorso: almeno 3 endpoint differenti richiesti dallo stesso IP entro 120 secondi. |
